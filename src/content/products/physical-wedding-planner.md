@@ -5,7 +5,7 @@ title: Physical wedding planner
 price: 40000
 currency: ZAR
 kind: physical
-stock: out-of-stock
+stock: in-stock
 summary: The bound planner — paper, tabs, and room to write when a screen is the wrong tool.
 included:
   - 1 × wire-bound wedding planner, 120 pages across 32 organised sections
@@ -28,5 +28,4 @@ writing space for every wedding detail — from the essential elements to the ea
 touches. More than a planning tool, it's a keepsake that helps bring your dream wedding to
 life while capturing the memories of your engagement season.
 
-Printed in Cape Town. Out of stock until the next print run; the listing stays up so you can
-see what it is.
+Printed in Cape Town.
