@@ -8,26 +8,18 @@ Read `DESIGN.md` before writing anything that renders. It is the locked design s
 
 ## Architecture
 
-- Static **Astro 7** site, deployed to **GitHub Pages** by GitHub Actions.
-- The order / email / delivery API is a **separate Cloudflare Worker** in `worker/`, deployed
-  by wrangler. It is not part of the Pages build.
-- The site NEVER holds a secret. Anything secret is a Worker secret, set via
-  `wrangler secret put`, never in `wrangler.toml` and never in this repo.
+- Static **Astro 7** site on **Cloudflare Pages**. Pages builds every push; `main` is
+  production, other branches get preview URLs.
+- The order / email / delivery API is **Pages Functions** in `functions/`, deployed with the
+  site. Its tests live in `worker/test`. Bindings and public vars are in `wrangler.toml`.
+- The site NEVER holds a secret. Secrets are Pages secrets (dashboard or
+  `wrangler pages secret put`), never in `wrangler.toml` and never in this repo.
 
-### Domains — we are in staging
+### Domains
 
-`foreverlikethemoon.com` still serves the **live Ecwid store** and must keep earning until
-phase 04 can take an order. So:
-
-- This build publishes to **`new.foreverlikethemoon.com`**.
-- `site` is the staging URL. **`base` stays unset** — a subdomain is a host, not a subpath,
-  so internal links stay root-relative and nothing needs rewriting at cutover.
-- On an Actions deploy GitHub **ignores `public/CNAME`**; the custom domain comes from repo
-  Settings → Pages. The file is documentation only.
-- `public/robots.txt` disallows everything, and the SEO component must emit `noindex`
-  whenever `site` is not the apex. A crawlable half-built site would compete with the live
-  shop for the brand's own search results.
-- Cutover steps are commented at the top of `astro.config.mjs`. Do not perform them early.
+- `foreverlikethemoon.com` is the live shop, served by the Pages project. `site` is the apex.
+- **`base` stays unset** so internal links stay root-relative.
+- The SEO component emits `noindex` whenever `site` is not the apex.
 
 ## Non-negotiables
 
@@ -91,4 +83,3 @@ phase 04 can take an order. So:
 - Do not commit a video. Not even a small one. Not even temporarily.
 - Do not commit anything to `public/` that could go through the image pipeline.
 - Do not set `base` in `astro.config.mjs`.
-- Do not point anything at the apex domain until cutover.
