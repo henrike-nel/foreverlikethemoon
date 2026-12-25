@@ -1,0 +1,18 @@
+---
+import PageHero from "../components/PageHero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found — Foreverlikethemoon"
+  description="This page doesn't exist."
+  noindex
+>
+  <PageHero eyebrow="Not found" title="This page has" emphasis="wandered off.">
+    <p>The link may be old, or the page has moved.</p>
+    <p class="flex flex-wrap gap-3">
+      <a class="btn" href="/">Home</a>
+      <a class="btn btn-ghost" href="/store/">Visit the store</a>
+    </p>
+  </PageHero>
+</BaseLayout>
