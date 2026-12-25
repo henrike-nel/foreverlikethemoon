@@ -1,9 +1,7 @@
 # Foreverlikethemoon
 
-Static Astro site. Until phase 04, it publishes to
-[new.foreverlikethemoon.com](https://new.foreverlikethemoon.com). The apex
-[foreverlikethemoon.com](https://foreverlikethemoon.com) still serves the live Ecwid
-store. The homepage is intentionally unstyled.
+Static Astro site and order API, live at
+[foreverlikethemoon.com](https://foreverlikethemoon.com) on Cloudflare Pages.
 
 The stack is pinned — see [`DECISIONS.md`](DECISIONS.md) for the locked versions and why.
 Pin every dependency exactly; no floating ranges.
@@ -29,17 +27,9 @@ npm run dev
 
 ## Deploy
 
-The site is a static Astro build published to GitHub Pages.
+The site and its API deploy on Cloudflare Pages.
 
-- Pushes to `main` (and manual `workflow_dispatch`) run `.github/workflows/deploy.yml`.
-- That workflow builds with `withastro/action@v6` and publishes with `actions/deploy-pages@v5`.
-- `astro.config.mjs` sets `site` to `https://new.foreverlikethemoon.com` and does **not** set `base`. A path like `/new` would prefix every internal link; a subdomain does not.
-- The custom domain is **Settings → Pages**, not `public/CNAME`. GitHub ignores a CNAME file on an Actions deploy.
-- `public/robots.txt` disallows all crawlers. `Seo.astro` emits `noindex` whenever `site` is not the apex, so this half-built host cannot compete with the live shop.
-- Pull requests run `.github/workflows/ci.yml` only: `astro check`, ESLint, and `prettier --check`. CI never deploys.
-
-Cutover steps (swap staging for the apex once the new store can take an order) are commented at the top of `astro.config.mjs`.
-
-## Worker
-
-The `worker/` directory is a placeholder for a Cloudflare Worker. It is deployed separately by Wrangler and is not part of the Pages build.
+- Every push builds. `main` is production (`foreverlikethemoon.com`); other branches get preview URLs on `foreverlikethemoon.pages.dev`.
+- The order API is Pages Functions in `functions/`. `wrangler.toml` holds the R2 binding and public vars; secrets are set on the Pages project, never in the repo.
+- `astro.config.mjs` sets `site` to `https://foreverlikethemoon.com` and does **not** set `base`.
+- Pull requests run `.github/workflows/ci.yml`: `astro check`, ESLint, `prettier --check` and the order API tests. CI never deploys.
